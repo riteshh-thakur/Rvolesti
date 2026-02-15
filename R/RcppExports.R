@@ -356,8 +356,8 @@ rounding <- function(P, method = NULL, seed = NULL) {
 #' # For sampling from logconcave densities see the examples directory
 #'
 #' @export
-sample_points <- function(P, n, random_walk = NULL, distribution = NULL, seed = NULL) {
-    .Call(`_volesti_sample_points`, P, n, random_walk, distribution, seed)
+sample_points <- function(P, n, random_walk = NULL, distribution = NULL, seed = NULL, return_mean = FALSE) {
+    .Call(`_volesti_sample_points`, P, n, random_walk, distribution, seed, return_mean)
 }
 
 #' Uniformly sample correlation matrices

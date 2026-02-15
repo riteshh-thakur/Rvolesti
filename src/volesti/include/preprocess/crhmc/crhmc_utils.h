@@ -10,6 +10,14 @@
 // Licensed under GNU LGPL.3, see LICENCE file
 #ifndef CRHMC_UTILS_H
 #define CRHMC_UTILS_H
+
+// Architecture guard for ARM64
+#ifdef __arm__
+#define __ARM_ARCH 1
+#undef __i386__
+#undef __x86_64__
+#endif
+
 #include "Eigen/Eigen"
 #include <unsupported/Eigen/SparseExtra>
 #include "PackedCSparse/SparseMatrix.h"

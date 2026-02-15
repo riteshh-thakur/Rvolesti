@@ -9,6 +9,12 @@
 
 // Contributed and/or modified by Alexandros Manochis, as part of Google Summer of Code 2020 program.
 
+// Architecture guard for ARM64
+#ifdef __arm__
+#define __ARM_ARCH 1
+#undef __i386__
+#undef __x86_64__
+#endif
 
 #include <Rcpp.h>
 #include <RcppEigen.h>
@@ -295,11 +301,12 @@ bool is_walk(Rcpp::Nullable<Rcpp::List> random_walk, std::string str) {
 //'
 //' @export
 // [[Rcpp::export]]
-Rcpp::NumericMatrix sample_points(Rcpp::Reference P,
-                                  Rcpp::Nullable<unsigned int> n,
-                                  Rcpp::Nullable<Rcpp::List> random_walk = R_NilValue,
-                                  Rcpp::Nullable<Rcpp::List> distribution = R_NilValue,
-                                  Rcpp::Nullable<double> seed = R_NilValue){
+Rcpp::List sample_points(Rcpp::Reference P,
+                           Rcpp::Nullable<unsigned int> n,
+                           Rcpp::Nullable<Rcpp::List> random_walk = R_NilValue,
+                           Rcpp::Nullable<Rcpp::List> distribution = R_NilValue,
+                           Rcpp::Nullable<double> seed = R_NilValue,
+                           bool return_mean = false){
 
     typedef double NT;
     typedef Cartesian<NT>    Kernel;
@@ -761,5 +768,19 @@ Rcpp::NumericMatrix sample_points(Rcpp::Reference P,
         }
     }
 
-    return Rcpp::wrap(RetMat);
+    // Handle return_mean parameter
+    if (return_mean) {
+        // Compute column-wise mean of samples
+        VT mean_vec = RetMat.rowwise().mean();
+        // Return List with samples and mean
+        return Rcpp::List::create(
+            Rcpp::Named("samples") = RetMat,
+            Rcpp::Named("mean") = mean_vec
+        );
+    } else {
+        // Return List with only samples
+        return Rcpp::List::create(
+            Rcpp::Named("samples") = RetMat
+        );
+    }
 }

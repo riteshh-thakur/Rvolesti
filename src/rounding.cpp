@@ -8,6 +8,10 @@
 //Contributed and/or modified by Apostolos Chalkis, as part of Google Summer of Code 2018 program.
 //Contributed and/or modified by Alexandros Manochis, as part of Google Summer of Code 2020 program.
 
+// Architecture guard for ARM64 vs x86_64
+#ifdef __arm__
+#define __ARM_ARCH 1
+#endif
 
 #include <Rcpp.h>
 #include <RcppEigen.h>
